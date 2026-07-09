@@ -1,89 +1,43 @@
 <!doctype html>
 <html lang="ja">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>大会用モルックアプリ</title>
-  <meta name="theme-color" content="#2f7d32" />
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no" />
+  <title>まるポップ！</title>
   <link rel="manifest" href="manifest.json" />
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
-  <header class="hero">
-    <div>
-      <p class="badge">MÖLKKY TOURNAMENT</p>
-      <h1>大会用モルックスコア</h1>
-      <p>50点ぴったりで勝利。超えたら25点。スマホ対応・自動保存。</p>
-    </div>
-    <button id="installBtn" class="ghost hidden">ホーム画面に追加</button>
-  </header>
+  <main class="app">
+    <header class="top">
+      <div><span>⏰</span><b id="time">60</b></div>
+      <div><span>⭐</span><b id="score">0</b></div>
+      <div><span>❤️</span><b id="life">5</b></div>
+      <div><span>🏆</span><b id="best">0</b></div>
+    </header>
 
-  <main class="layout">
-    <section class="card setup">
-      <h2>👥 プレイヤー設定</h2>
-      <div class="row">
-        <input id="playerName" placeholder="名前を入力" maxlength="16" />
-        <button id="addPlayerBtn">追加</button>
-      </div>
-      <div id="playerList" class="chips"></div>
-      <div class="row wrap">
-        <button id="startBtn" class="primary">試合開始</button>
-        <button id="resetBtn" class="danger">全リセット</button>
-      </div>
+    <section class="combo" id="combo">COMBO 0</section>
+    <canvas id="game" width="420" height="620"></canvas>
+
+    <section class="controls">
+      <button id="startBtn">スタート</button>
+      <button id="soundBtn">🎵 ON</button>
+      <button id="rankingBtn">ランキング</button>
     </section>
 
-    <section class="card current">
-      <h2>⏱️ 投球順</h2>
-      <div id="currentPlayer" class="currentPlayer">未開始</div>
-      <p id="turnHelp">2〜8人を登録して試合開始してください。</p>
-      <div id="winnerBox" class="winner hidden"></div>
-    </section>
-
-    <section class="card skittles">
-      <h2>🎯 スキットル得点入力</h2>
-      <p class="muted">倒れたピンが1本なら番号、複数本なら本数を入力。</p>
-      <div class="skittleGrid" id="skittleGrid"></div>
-      <div class="row">
-        <input id="customScore" type="number" min="0" max="12" placeholder="複数本の本数 0〜12" />
-        <button id="addScoreBtn">得点追加</button>
-      </div>
-      <div class="row wrap">
-        <button id="undoBtn" class="ghost">↩️ 1投戻る</button>
-        <button id="saveHistoryBtn" class="ghost">📈 試合履歴に保存</button>
-      </div>
-    </section>
-
-    <section class="card ranking">
-      <h2>📊 リアルタイム順位</h2>
-      <div id="rankingTable"></div>
-    </section>
-
-    <section class="card history">
-      <h2>📈 試合履歴</h2>
-      <div class="row wrap">
-        <button id="exportCsvBtn" class="ghost">CSV出力</button>
-        <button id="clearHistoryBtn" class="ghost dangerText">履歴削除</button>
-      </div>
-      <div id="historyList"></div>
-    </section>
-
-    <section class="card monetization">
-      <h2>💰 おすすめモルック用品</h2>
-      <p class="muted">下のリンクをあなたのAmazon・楽天アフィリエイトURLに差し替えてください。</p>
-      <div class="affiliateButtons">
-        <a id="amazonLink" class="shop amazon" href="https://www.amazon.co.jp/s?k=%E3%83%A2%E3%83%AB%E3%83%83%E3%82%AF" target="_blank" rel="nofollow sponsored noopener">Amazonでモルックを見る</a>
-        <a id="rakutenLink" class="shop rakuten" href="https://search.rakuten.co.jp/search/mall/%E3%83%A2%E3%83%AB%E3%83%83%E3%82%AF/" target="_blank" rel="nofollow sponsored noopener">楽天でモルックを見る</a>
-      </div>
-      <div class="adBox">
-        <strong>📢 Google AdSense枠</strong>
-        <p>AdSense審査後、ここに広告コードを貼ってください。</p>
-      </div>
+    <section class="howto">
+      同じ丸キャラを3つ以上なぞって消そう！長くつなげるほど高得点。失敗するとライフが減ります。
     </section>
   </main>
 
-  <footer>
-    <p>© Molly-app / アクセス解析は Google Analytics ID を script.js に設定してください。</p>
-  </footer>
-  <script src="script.js"></script>
+  <div class="modal" id="modal">
+    <div class="panel">
+      <h2 id="modalTitle">まるポップ！</h2>
+      <p id="modalText">同じキャラをなぞって消す60秒ゲーム</p>
+      <div id="ranking"></div>
+      <button id="closeBtn">閉じる</button>
+    </div>
+  </div>
+  <script src="app.js"></script>
 </body>
 </html>
