@@ -1,43 +1,49 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="ja">
 <head>
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no" />
-  <title>まるポップ！</title>
-  <link rel="manifest" href="manifest.json" />
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>モルック得点アプリ</title>
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
   <main class="app">
-    <header class="top">
-      <div><span>⏰</span><b id="time">60</b></div>
-      <div><span>⭐</span><b id="score">0</b></div>
-      <div><span>❤️</span><b id="life">5</b></div>
-      <div><span>🏆</span><b id="best">0</b></div>
+    <header>
+      <h1>モルック得点アプリ</h1>
+      <p>50点ぴったりで勝利。50点を超えたら25点に戻ります。</p>
     </header>
 
-    <section class="combo" id="combo">COMBO 0</section>
-    <canvas id="game" width="420" height="620"></canvas>
-
-    <section class="controls">
-      <button id="startBtn">スタート</button>
-      <button id="soundBtn">🎵 ON</button>
-      <button id="rankingBtn">ランキング</button>
+    <section class="panel setup">
+      <h2>プレイヤー</h2>
+      <div class="add-row">
+        <input id="playerName" type="text" placeholder="名前を入力" maxlength="12" />
+        <button id="addPlayerBtn">追加</button>
+      </div>
+      <p class="hint">2〜8人まで登録できます。</p>
     </section>
 
-    <section class="howto">
-      同じ丸キャラを3つ以上なぞって消そう！長くつなげるほど高得点。失敗するとライフが減ります。
+    <section class="panel score-input">
+      <h2>得点入力</h2>
+      <div id="currentPlayer" class="current">プレイヤーを追加してください</div>
+      <div class="pins">
+        <button data-score="1">1</button><button data-score="2">2</button><button data-score="3">3</button>
+        <button data-score="4">4</button><button data-score="5">5</button><button data-score="6">6</button>
+        <button data-score="7">7</button><button data-score="8">8</button><button data-score="9">9</button>
+        <button data-score="10">10</button><button data-score="11">11</button><button data-score="12">12</button>
+      </div>
+      <div class="actions">
+        <button id="missBtn">ミス 0点</button>
+        <button id="undoBtn">1投戻る</button>
+        <button id="resetBtn">リセット</button>
+      </div>
+    </section>
+
+    <section class="panel">
+      <h2>順位</h2>
+      <div id="winner" class="winner"></div>
+      <div id="players" class="players"></div>
     </section>
   </main>
-
-  <div class="modal" id="modal">
-    <div class="panel">
-      <h2 id="modalTitle">まるポップ！</h2>
-      <p id="modalText">同じキャラをなぞって消す60秒ゲーム</p>
-      <div id="ranking"></div>
-      <button id="closeBtn">閉じる</button>
-    </div>
-  </div>
-  <script src="app.js"></script>
+  <script src="script.js"></script>
 </body>
 </html>

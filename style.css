@@ -1,1 +1,88 @@
-*{box-sizing:border-box}body{margin:0;font-family:-apple-system,BlinkMacSystemFont,'Hiragino Sans','Yu Gothic',sans-serif;background:linear-gradient(160deg,#ffe8f3,#dff6ff);color:#35213f;touch-action:none;user-select:none}.app{max-width:480px;margin:0 auto;min-height:100vh;padding:12px}.top{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:8px}.top div{background:rgba(255,255,255,.86);border-radius:16px;padding:8px;text-align:center;box-shadow:0 6px 18px rgba(75,32,97,.13)}.top span{display:block;font-size:18px}.top b{font-size:22px}#game{width:100%;height:auto;display:block;background:radial-gradient(circle at 50% 15%,#fff,#fff2fa 58%,#f7dcff);border-radius:26px;box-shadow:0 12px 30px rgba(80,35,110,.22);border:4px solid rgba(255,255,255,.9)}.combo{text-align:center;height:34px;font-weight:900;font-size:22px;color:#ff4d9d;text-shadow:0 2px 0 #fff;margin:4px}.controls{display:grid;grid-template-columns:1.2fr 1fr 1fr;gap:8px;margin:10px 0}button{border:0;border-radius:16px;padding:12px 8px;font-weight:900;font-size:15px;background:linear-gradient(180deg,#ff86c2,#ff4fa3);color:white;box-shadow:0 6px 0 #c9367b}button:active{transform:translateY(4px);box-shadow:0 2px 0 #c9367b}.howto{background:rgba(255,255,255,.75);border-radius:16px;padding:10px;line-height:1.5;font-size:13px}.modal{position:fixed;inset:0;background:rgba(30,15,45,.45);display:none;align-items:center;justify-content:center;padding:20px}.modal.show{display:flex}.panel{width:min(420px,100%);background:white;border-radius:24px;padding:22px;text-align:center;box-shadow:0 20px 50px rgba(0,0,0,.28)}.panel h2{margin:0 0 10px}.rankRow{display:flex;justify-content:space-between;background:#fff1f8;margin:6px 0;padding:9px 12px;border-radius:12px;font-weight:800}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  font-family: -apple-system, BlinkMacSystemFont, "Hiragino Sans", "Yu Gothic", sans-serif;
+  background: linear-gradient(135deg, #eef7ff, #f7fff1);
+  color: #1f2937;
+}
+.app { max-width: 760px; margin: 0 auto; padding: 20px; }
+header { text-align: center; margin-bottom: 18px; }
+h1 { margin: 12px 0 6px; font-size: 30px; }
+p { margin: 0; }
+.panel {
+  background: rgba(255,255,255,.9);
+  border: 1px solid #e5e7eb;
+  border-radius: 18px;
+  padding: 18px;
+  margin: 14px 0;
+  box-shadow: 0 10px 28px rgba(0,0,0,.08);
+}
+h2 { margin: 0 0 12px; font-size: 20px; }
+.add-row { display: flex; gap: 10px; }
+input {
+  flex: 1;
+  padding: 13px;
+  border: 1px solid #cbd5e1;
+  border-radius: 12px;
+  font-size: 16px;
+}
+button {
+  border: 0;
+  border-radius: 12px;
+  padding: 12px 14px;
+  font-weight: 700;
+  font-size: 15px;
+  cursor: pointer;
+  background: #2563eb;
+  color: white;
+}
+button:active { transform: scale(.98); }
+.hint { margin-top: 8px; color: #6b7280; font-size: 14px; }
+.current {
+  text-align: center;
+  padding: 14px;
+  background: #eff6ff;
+  border-radius: 14px;
+  font-size: 20px;
+  font-weight: 800;
+  margin-bottom: 14px;
+}
+.pins {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 10px;
+}
+.pins button { background: #16a34a; font-size: 20px; padding: 16px 0; }
+.actions { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-top: 12px; }
+#missBtn { background: #64748b; }
+#undoBtn { background: #f59e0b; }
+#resetBtn { background: #ef4444; }
+.player {
+  display: grid;
+  grid-template-columns: 44px 1fr 80px 42px;
+  align-items: center;
+  gap: 10px;
+  padding: 12px;
+  border-bottom: 1px solid #e5e7eb;
+}
+.player:last-child { border-bottom: 0; }
+.rank { font-weight: 900; color: #2563eb; }
+.name { font-weight: 800; }
+.score { font-size: 22px; font-weight: 900; text-align: right; }
+.delete { background: #94a3b8; padding: 8px; }
+.winner {
+  display: none;
+  padding: 14px;
+  margin-bottom: 10px;
+  background: #fef3c7;
+  border-radius: 14px;
+  text-align: center;
+  font-weight: 900;
+  font-size: 22px;
+}
+.winner.show { display: block; }
+@media (max-width: 520px) {
+  .app { padding: 12px; }
+  .pins { grid-template-columns: repeat(3, 1fr); }
+  .actions { grid-template-columns: 1fr; }
+}
