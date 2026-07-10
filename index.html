@@ -1,49 +1,10 @@
-<!DOCTYPE html>
-<html lang="ja">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>モルック得点アプリ</title>
-  <link rel="stylesheet" href="style.css" />
-</head>
-<body>
-  <main class="app">
-    <header>
-      <h1>モルック得点アプリ</h1>
-      <p>50点ぴったりで勝利。50点を超えたら25点に戻ります。</p>
-    </header>
-
-    <section class="panel setup">
-      <h2>プレイヤー</h2>
-      <div class="add-row">
-        <input id="playerName" type="text" placeholder="名前を入力" maxlength="12" />
-        <button id="addPlayerBtn">追加</button>
-      </div>
-      <p class="hint">2〜8人まで登録できます。</p>
-    </section>
-
-    <section class="panel score-input">
-      <h2>得点入力</h2>
-      <div id="currentPlayer" class="current">プレイヤーを追加してください</div>
-      <div class="pins">
-        <button data-score="1">1</button><button data-score="2">2</button><button data-score="3">3</button>
-        <button data-score="4">4</button><button data-score="5">5</button><button data-score="6">6</button>
-        <button data-score="7">7</button><button data-score="8">8</button><button data-score="9">9</button>
-        <button data-score="10">10</button><button data-score="11">11</button><button data-score="12">12</button>
-      </div>
-      <div class="actions">
-        <button id="missBtn">ミス 0点</button>
-        <button id="undoBtn">1投戻る</button>
-        <button id="resetBtn">リセット</button>
-      </div>
-    </section>
-
-    <section class="panel">
-      <h2>順位</h2>
-      <div id="winner" class="winner"></div>
-      <div id="players" class="players"></div>
-    </section>
-  </main>
-  <script src="script.js"></script>
-</body>
-</html>
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>モルック大会スコア</title><link rel="manifest" href="manifest.json"><link rel="stylesheet" href="style.css"><meta name="theme-color" content="#226b3a"></head>
+<body><header><h1>🏆 モルック大会スコア</h1><p>50点ぴったり勝利・超えたら25点</p></header>
+<main>
+<section class="card"><h2>プレイヤー設定</h2><div class="row"><input id="playerName" placeholder="名前を入力"><button id="addPlayer">追加</button></div><p class="hint">2〜8人まで登録できます。</p><div id="players"></div><button id="startGame" class="primary">試合開始</button></section>
+<section class="card" id="game"><h2>試合中</h2><div id="ranking"></div><div class="scorepad"><input id="points" type="number" min="0" max="12" placeholder="得点 0〜12"><button id="addScore" class="primary">得点追加</button><button id="undo">↩️ 1投戻す</button></div><div class="row"><button id="saveGame">💾 保存</button><button id="loadGame">読込</button><button id="newGame">新規試合</button></div><div id="log"></div></section>
+<section class="card"><h2>📈 通算ランキング</h2><div id="totalRanking"></div></section>
+<section class="ad card"><h2>おすすめ用品</h2><p>ここにAmazon・楽天アフィリエイトやGoogle AdSense広告コードを貼れます。</p><div class="adbox">広告・アフィリエイト枠</div></section>
+</main><footer>© Molkky Tournament Score</footer><script src="script.js"></script></body></html>

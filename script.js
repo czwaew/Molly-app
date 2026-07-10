@@ -1,102 +1,17 @@
-let players = JSON.parse(localStorage.getItem('molkkyPlayers') || '[]');
-let currentIndex = Number(localStorage.getItem('molkkyCurrentIndex') || 0);
-let history = JSON.parse(localStorage.getItem('molkkyHistory') || '[]');
-
-const playerName = document.getElementById('playerName');
-const addPlayerBtn = document.getElementById('addPlayerBtn');
-const playersEl = document.getElementById('players');
-const currentPlayerEl = document.getElementById('currentPlayer');
-const winnerEl = document.getElementById('winner');
-
-function save() {
-  localStorage.setItem('molkkyPlayers', JSON.stringify(players));
-  localStorage.setItem('molkkyCurrentIndex', String(currentIndex));
-  localStorage.setItem('molkkyHistory', JSON.stringify(history));
-}
-
-function render() {
-  const sorted = [...players].sort((a, b) => b.score - a.score);
-  playersEl.innerHTML = sorted.map((p, i) => `
-    <div class="player">
-      <div class="rank">${i + 1}位</div>
-      <div class="name">${escapeHtml(p.name)}</div>
-      <div class="score">${p.score}</div>
-      <button class="delete" onclick="removePlayer('${p.id}')">×</button>
-    </div>
-  `).join('');
-
-  const winner = players.find(p => p.score === 50);
-  if (winner) {
-    winnerEl.textContent = `🏆 ${winner.name} さんの勝利！`;
-    winnerEl.classList.add('show');
-  } else {
-    winnerEl.classList.remove('show');
-  }
-
-  if (players.length === 0) {
-    currentPlayerEl.textContent = 'プレイヤーを追加してください';
-  } else {
-    if (currentIndex >= players.length) currentIndex = 0;
-    currentPlayerEl.textContent = `次の投げ手：${players[currentIndex].name}`;
-  }
-  save();
-}
-
-function escapeHtml(text) {
-  return text.replace(/[&<>'"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;',"'":'&#39;','"':'&quot;'}[c]));
-}
-
-function addPlayer() {
-  const name = playerName.value.trim();
-  if (!name) return alert('名前を入力してください');
-  if (players.length >= 8) return alert('プレイヤーは8人までです');
-  players.push({ id: crypto.randomUUID(), name, score: 0 });
-  playerName.value = '';
-  render();
-}
-
-function removePlayer(id) {
-  players = players.filter(p => p.id !== id);
-  if (currentIndex >= players.length) currentIndex = 0;
-  history = [];
-  render();
-}
-
-function addScore(point) {
-  if (players.length < 2) return alert('プレイヤーを2人以上追加してください');
-  if (players.some(p => p.score === 50)) return alert('試合は終了しています。リセットしてください。');
-
-  history.push({ players: JSON.parse(JSON.stringify(players)), currentIndex });
-  const player = players[currentIndex];
-  player.score += point;
-  if (player.score > 50) player.score = 25;
-  currentIndex = (currentIndex + 1) % players.length;
-  render();
-}
-
-function undo() {
-  const last = history.pop();
-  if (!last) return alert('戻せる投球がありません');
-  players = last.players;
-  currentIndex = last.currentIndex;
-  render();
-}
-
-function resetGame() {
-  if (!confirm('試合をリセットしますか？')) return;
-  players = players.map(p => ({ ...p, score: 0 }));
-  currentIndex = 0;
-  history = [];
-  render();
-}
-
-addPlayerBtn.addEventListener('click', addPlayer);
-playerName.addEventListener('keydown', e => { if (e.key === 'Enter') addPlayer(); });
-document.querySelectorAll('[data-score]').forEach(btn => {
-  btn.addEventListener('click', () => addScore(Number(btn.dataset.score)));
-});
-document.getElementById('missBtn').addEventListener('click', () => addScore(0));
-document.getElementById('undoBtn').addEventListener('click', undo);
-document.getElementById('resetBtn').addEventListener('click', resetGame);
-
-render();
+let players=[],history=[],current=0;const $=id=>document.getElementById(id);
+function saveLocal(){localStorage.setItem('molkkyGame',JSON.stringify({players,history,current}));}
+function render(){ $('players').innerHTML=players.map((p,i)=>`<div class="player"><b>${p.name}</b><span class="score">${p.score}</span><button onclick="removePlayer(${i})">削除</button></div>`).join('');
+ let sorted=[...players].sort((a,b)=>b.score-a.score); $('ranking').innerHTML=sorted.map((p,i)=>`<div class="rank ${p.score==50?'win':''}"><b>${i+1}位 ${p.name}</b><span class="score">${p.score}</span><button onclick="selectPlayer('${p.name}')">選択</button></div>`).join('')||'<p>プレイヤーを追加してください。</p>';
+ $('log').innerHTML=history.slice(-12).reverse().map(h=>`<div class="logitem">${h.name}：+${h.point} → ${h.after}${h.bust?'（50点超えで25点）':''}</div>`).join(''); renderTotals(); saveLocal();}
+function selectPlayer(name){current=players.findIndex(p=>p.name===name); alert(name+'を選択しました');}
+$('addPlayer').onclick=()=>{let n=$('playerName').value.trim(); if(!n)return; if(players.length>=8)return alert('8人までです'); players.push({name:n,score:0,wins:0}); $('playerName').value=''; render();}
+function removePlayer(i){players.splice(i,1); render();}
+$('startGame').onclick=()=>{if(players.length<2)return alert('2人以上必要です'); players.forEach(p=>p.score=0);history=[];current=0;render();}
+$('addScore').onclick=()=>{if(players.length<2)return alert('2人以上登録してください');let point=Number($('points').value); if(isNaN(point)||point<0||point>12)return alert('得点は0〜12');let p=players[current];let before=p.score,after=before+point,bust=false;if(after>50){after=25;bust=true}p.score=after;if(after===50){p.wins=(p.wins||0)+1;saveTotals(p.name);setTimeout(()=>alert('🏆 '+p.name+'さん勝利！'),100)}history.push({idx:current,name:p.name,point,before,after,bust});current=(current+1)%players.length;$('points').value='';render();}
+$('undo').onclick=()=>{let h=history.pop(); if(!h)return; players[h.idx].score=h.before; current=h.idx; render();}
+$('saveGame').onclick=()=>{saveLocal();alert('保存しました');}
+$('loadGame').onclick=()=>{let d=localStorage.getItem('molkkyGame'); if(!d)return alert('保存データなし');({players,history,current}=JSON.parse(d));render();}
+$('newGame').onclick=()=>{if(confirm('新規試合にしますか？')){players.forEach(p=>p.score=0);history=[];current=0;render();}}
+function saveTotals(name){let t=JSON.parse(localStorage.getItem('molkkyTotals')||'{}');t[name]=(t[name]||0)+1;localStorage.setItem('molkkyTotals',JSON.stringify(t));}
+function renderTotals(){let t=JSON.parse(localStorage.getItem('molkkyTotals')||'{}');let rows=Object.entries(t).sort((a,b)=>b[1]-a[1]);$('totalRanking').innerHTML=rows.map((r,i)=>`<div class="rank"><b>${i+1}位 ${r[0]}</b><span>${r[1]}勝</span></div>`).join('')||'<p>まだ勝利記録はありません。</p>';}
+if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js').catch(()=>{});}let d=localStorage.getItem('molkkyGame'); if(d){try{({players,history,current}=JSON.parse(d));}catch(e){}}render();

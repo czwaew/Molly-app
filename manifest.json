@@ -1,1 +1,15 @@
-{"name":"まるポップ！","short_name":"まるポップ","start_url":"./index.html","display":"standalone","background_color":"#ffe8f3","theme_color":"#ff4fa3","icons":[{"src":"icon.svg","sizes":"any","type":"image/svg+xml"}]}
+{
+  "name": "モルック大会スコア",
+  "short_name": "モルック",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#f3f7f2",
+  "theme_color": "#226b3a",
+  "icons": [
+    {
+      "src": "icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
+  ]
+}
