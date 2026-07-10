@@ -1,10 +1,46 @@
 <!doctype html>
-<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>モルック大会スコア</title><link rel="manifest" href="manifest.json"><link rel="stylesheet" href="style.css"><meta name="theme-color" content="#226b3a"></head>
-<body><header><h1>🏆 モルック大会スコア</h1><p>50点ぴったり勝利・超えたら25点</p></header>
+<html lang="ja">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+  <meta name="theme-color" content="#7a4a24" />
+  <title>モルック大会スコア PRO</title>
+  <link rel="manifest" href="manifest.json" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+<header class="hero">
+  <p>TOURNAMENT SCOREBOARD PRO</p>
+  <h1>モルック大会スコア</h1>
+  <span>50点ぴったりで勝利。超えたら25点。大会・チーム戦対応。</span>
+</header>
 <main>
-<section class="card"><h2>プレイヤー設定</h2><div class="row"><input id="playerName" placeholder="名前を入力"><button id="addPlayer">追加</button></div><p class="hint">2〜8人まで登録できます。</p><div id="players"></div><button id="startGame" class="primary">試合開始</button></section>
-<section class="card" id="game"><h2>試合中</h2><div id="ranking"></div><div class="scorepad"><input id="points" type="number" min="0" max="12" placeholder="得点 0〜12"><button id="addScore" class="primary">得点追加</button><button id="undo">↩️ 1投戻す</button></div><div class="row"><button id="saveGame">💾 保存</button><button id="loadGame">読込</button><button id="newGame">新規試合</button></div><div id="log"></div></section>
-<section class="card"><h2>📈 通算ランキング</h2><div id="totalRanking"></div></section>
-<section class="ad card"><h2>おすすめ用品</h2><p>ここにAmazon・楽天アフィリエイトやGoogle AdSense広告コードを貼れます。</p><div class="adbox">広告・アフィリエイト枠</div></section>
-</main><footer>© Molkky Tournament Score</footer><script src="script.js"></script></body></html>
+<section id="setup" class="card">
+  <h2>参加者設定</h2>
+  <div id="players"></div>
+  <div class="row"><button onclick="addPlayer()">＋ プレイヤー追加</button><button class="primary" onclick="startGame()">試合開始</button></div>
+  <small>2〜8人まで対応。チーム戦は下でチームを作成。</small>
+</section>
+<section class="card">
+  <h2>チーム戦（2対2など）</h2>
+  <div id="teams"></div>
+  <div class="row"><button onclick="addTeam()">＋ チーム追加</button><button onclick="makeTwoVsTwo()">2対2を作成</button></div>
+</section>
+<section id="game" class="card hidden">
+  <h2>スコア入力</h2><div id="scoreList"></div>
+  <div class="row"><button onclick="undo()">↩️ 1投戻す</button><button onclick="saveGame()">💾 保存</button><button onclick="finishMatch()">🏁 試合終了</button></div>
+</section>
+<section class="card"><h2>🏆 トーナメント表</h2><div id="bracket"></div><button onclick="makeBracket()">勝ち上がり表を作成</button></section>
+<section class="card"><h2>📊 ランキング</h2><div id="ranking"></div></section>
+<section class="card"><h2>💾 試合履歴</h2><div id="history"></div><div class="row"><button onclick="exportCSV()">CSV出力</button><button onclick="exportJSON()">大会データ保存</button><button onclick="importJSON()">読込</button></div></section>
+<section class="card"><h2>📷 大会共有QR</h2><div id="qr"></div><button onclick="makeQR()">QRコード作成</button><small>表示中のURLを共有します。</small></section>
+<section class="card"><h2>🌐 オンライン共有</h2><p>静的サイト版のためリアルタイム同期は外部DBが必要です。現在はURL共有・JSON読込で複数端末運用できます。</p><button onclick="shareTournament()">共有リンク作成</button></section>
+<section class="card"><h2>🏅 PDF出力</h2><button onclick="exportPDF()">大会結果をPDFで出力</button></section>
+<section class="ads"><h2>おすすめ用品</h2><a href="#" target="_blank">Amazonアフィリエイト枠</a><a href="#" target="_blank">楽天アフィリエイト枠</a><div class="adbox">Google AdSense広告枠</div></section>
+</main>
+<input id="fileInput" type="file" accept="application/json" class="hidden" />
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<script src="script.js"></script>
+</body>
+</html>

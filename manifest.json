@@ -1,15 +1,1 @@
-{
-  "name": "モルック大会スコア",
-  "short_name": "モルック",
-  "start_url": "./",
-  "display": "standalone",
-  "background_color": "#f3f7f2",
-  "theme_color": "#226b3a",
-  "icons": [
-    {
-      "src": "icon.svg",
-      "sizes": "any",
-      "type": "image/svg+xml"
-    }
-  ]
-}
+{"name":"モルック大会スコア PRO","short_name":"Molkky PRO","start_url":"./","display":"standalone","background_color":"#ead2aa","theme_color":"#7a4a24","icons":[{"src":"icon.svg","sizes":"any","type":"image/svg+xml"}]}
